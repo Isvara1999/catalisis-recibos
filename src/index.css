@@ -1,1 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+
+* { font-family: 'Inter', sans-serif; }
+
+/* Estilos de impresión: el documento se guarda como PDF desde el diálogo del navegador. */
+@media print {
+  @page { size: A4; margin: 16mm 0 18mm 0; }
+  @page :first { margin-top: 0; }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  .doc-shell { zoom: 0.9; }
+  .min-h-screen { background: white !important; min-height: 0 !important; }
+  .doc-body > * + * { margin-top: 1.25rem !important; }
+  .items-table { border: none !important; border-radius: 0 !important; overflow: visible !important; border-top: 1px solid #f1f5f9 !important; border-bottom: 1px solid #f1f5f9 !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .no-print { display: none !important; }
+  body, html { background: white !important; margin: 0 !important; padding: 0 !important; }
+  .print-wrap { padding: 0 !important; display: block !important; }
+  .doc-shell { max-width: 100% !important; width: 100% !important; box-shadow: none !important; border-radius: 0 !important; border: none !important; margin: 0 !important; }
+  .doc-body { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+}
