@@ -16,6 +16,12 @@ Los nombres, correos, precios y datos bancarios de la demo y del código son fic
 
 ![Captura de la app](docs/captura.png)
 
+Ejemplo del resultado: [`docs/ejemplo-presupuesto.pdf`](docs/ejemplo-presupuesto.pdf) (presupuesto generado con los datos ficticios de la demo).
+
+## Caso de uso
+
+Un cliente pide una cotización. En modo **Presupuesto** cargo sus datos, elijo los servicios del catálogo, ajusto conceptos y precios, y guardo el PDF con un nombre ya armado. Cuando acepta, cambio a **Solicitud de pago** para sumar los datos bancarios. Al cobrar, paso a **Recibo**. Es el mismo formulario y el mismo documento en las tres etapas, así que no se reescribe nada entre una y otra.
+
 ## Características
 
 - Catálogo de servicios por grupos: *opciones* (el cliente elige una) o *conceptos* (suman al total).
@@ -83,4 +89,4 @@ Las pruebas cubren el formato de pesos y fechas, la suma de totales, el nombre d
 
 ## Licencia
 
-MIT
+El código se publica bajo licencia [MIT](LICENSE). El logo y la marca Catálisis (por ejemplo `public/logotipo-cropped.svg`) no están incluidos en esa licencia: no se pueden reutilizar fuera de este proyecto sin permiso.
