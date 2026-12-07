@@ -1,5 +1,7 @@
 # Catálisis – Generador de Presupuestos, Cobros y Recibos
 
+**Demo:** https://willowy-kashata-4edf99.netlify.app (con datos de ejemplo)
+
 Aplicación web para armar y enviar documentos comerciales de un servicio freelance (desarrollo web y producción audiovisual) en tres modos:
 
 | Modo | Uso |
@@ -7,6 +9,8 @@ Aplicación web para armar y enviar documentos comerciales de un servicio freela
 | **Presupuesto** | Propuesta con validez, antes de que el cliente apruebe. |
 | **Solicitud de pago** | Incluye datos bancarios (CBU, alias) para transferir. |
 | **Recibo** | Confirma el pago e incluye un QR a la web. |
+
+![Captura de la app](docs/captura.jpg)
 
 ## Características
 
