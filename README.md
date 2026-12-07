@@ -1,6 +1,6 @@
 # Catálisis – Generador de Presupuestos, Cobros y Recibos
 
-**Demo:** https://willowy-kashata-4edf99.netlify.app (con datos de ejemplo)
+**Demo:** https://catalisis-recibos.netlify.app (con datos de ejemplo)
 
 Aplicación web para armar y enviar documentos comerciales de un servicio freelance (desarrollo web y producción audiovisual) en tres modos:
 
