@@ -8,8 +8,6 @@ Aplicación web para armar y enviar documentos comerciales de un servicio freela
 | **Solicitud de pago** | Incluye datos bancarios (CBU, alias) para transferir. |
 | **Recibo** | Confirma el pago e incluye un QR a la web. |
 
-**Demo:** https://catalisis.netlify.app/
-
 ## Características
 
 - Catálogo de servicios por grupos (opciones alternativas o ítems que suman al total).
