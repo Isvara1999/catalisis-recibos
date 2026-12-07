@@ -1,7 +1,19 @@
 {
   "name": "catalisis-recibos",
+  "description": "Generador de presupuestos, solicitudes de pago y recibos en PDF para servicios freelance.",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "author": "Isvara Rojas Romero",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Isvara1999/catalisis-recibos.git"
+  },
+  "homepage": "https://catalisis-recibos.netlify.app",
+  "keywords": ["react", "vite", "tailwindcss", "invoice-generator", "pdf", "freelance"],
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

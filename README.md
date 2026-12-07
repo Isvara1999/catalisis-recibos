@@ -10,7 +10,9 @@ Aplicación web que uso con mis clientes para armar y enviar documentos comercia
 | **Solicitud de pago** | Incluye los datos bancarios (CBU, alias) para transferir. |
 | **Recibo** | Confirma el pago e incluye un QR a la web. |
 
-**Demo:** https://catalisis-recibos.netlify.app (con datos de ejemplo)
+**Demo:** https://catalisis-recibos.netlify.app
+
+Los nombres, correos, precios y datos bancarios de la demo y del código son ficticios. Los datos reales del emisor se cargan por variables de entorno y no están en el repositorio.
 
 ![Captura de la app](docs/captura.png)
 
