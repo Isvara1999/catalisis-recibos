@@ -1,92 +1,103 @@
-# Catálisis – Generador de Presupuestos, Cobros y Recibos
+# Catálisis – Quote, Payment Request & Receipt Generator
+
+🇬🇧 English · [🇦🇷 Español](README.es.md)
 
 [![CI](https://github.com/Isvara1999/catalisis-recibos/actions/workflows/ci.yml/badge.svg)](https://github.com/Isvara1999/catalisis-recibos/actions/workflows/ci.yml)
 
-Aplicación web que uso con mis clientes para armar y enviar documentos comerciales de un servicio freelance (desarrollo web y producción audiovisual). Un mismo formulario genera tres documentos, listos para guardar como PDF:
+A small web app I use with my freelance clients (web development and video production) to quote, request payment and confirm payment, all from the same form. The output is a clean, branded PDF. The app is **bilingual (Spanish / English)** and works on phones.
 
-| Modo | Uso |
-| --- | --- |
-| **Presupuesto** | Propuesta con fecha de validez, antes de que el cliente apruebe. |
-| **Solicitud de pago** | Incluye los datos bancarios (CBU, alias) para transferir. |
-| **Recibo** | Confirma el pago e incluye un QR a la web. |
+**Live demo:** https://catalisis-recibos.netlify.app
 
-**Demo:** https://catalisis-recibos.netlify.app
+> Names, emails, prices and bank details in the demo and in the code are fictional. The real issuer data is loaded from environment variables and is not in this repository.
 
-Los nombres, correos, precios y datos bancarios de la demo y del código son ficticios. Los datos reales del emisor se cargan por variables de entorno y no están en el repositorio.
+![App screenshot](docs/captura.png)
 
-![Captura de la app](docs/captura.png)
+Sample output: [`docs/ejemplo-presupuesto.pdf`](docs/ejemplo-presupuesto.pdf) (a quote generated with the demo's fictional data).
 
-Ejemplo del resultado: [`docs/ejemplo-presupuesto.pdf`](docs/ejemplo-presupuesto.pdf) (presupuesto generado con los datos ficticios de la demo).
+## Why I built it
 
-## Caso de uso
+I quote small projects all the time, and the slow part was never the work: it was producing a document that looked professional and that always told the client where things stood. I built this to:
 
-Un cliente pide una cotización. En modo **Presupuesto** cargo sus datos, elijo los servicios del catálogo, ajusto conceptos y precios, y guardo el PDF con un nombre ya armado. Cuando acepta, cambio a **Solicitud de pago** para sumar los datos bancarios. Al cobrar, paso a **Recibo**. Es el mismo formulario y el mismo documento en las tres etapas, así que no se reescribe nada entre una y otra.
+- **Speed up quoting.** Pick services from a catalog, tweak scope and prices, export a PDF in minutes.
+- **Show the state of a deal at a glance.** The same document becomes a *quote*, a *payment request* or a *receipt*, and it shows clearly when something is **paid**, **pending**, or **only partially paid** (with the remaining balance).
+- **Look more formal and tidy.** Same layout, numbering (`CAT-005`) and file naming every time.
+- **Keep a paper trail.** Every PDF is numbered and named after the client and date, so past documents are easy to find.
 
-## Características
+> Honest scope: there is no database. The "record" is the set of numbered PDFs. Saving drafts and auto-numbering are on the roadmap below.
 
-- Catálogo de servicios por grupos: *opciones* (el cliente elige una) o *conceptos* (suman al total).
-- Edición en vivo de conceptos, detalle y precios, con el documento actualizándose al lado.
-- Totales con formato en pesos argentinos (`$ 1.234,00`).
-- Fecha de emisión y vencimiento automáticas (15 días de validez por defecto).
-- Nombre de archivo inteligente al guardar el PDF: `Catalisis_Recibo_CAT-005_Cliente_20261207`.
-- Estilos de impresión pensados para A4, con cortes de página que evitan partir una fila.
-- Botón de contacto por WhatsApp y QR generado automáticamente.
+## How AI was used
+
+AI (Claude) helped me with the **design and the structure** of the code. The decisions about *how to make the quoting process faster* (what a quote must contain, the paid / pending / partial states, the scope and price limits) were mine. Commits made with AI help carry a `Co-Authored-By` trailer.
+
+Day to day I also work in a more agentic way, through chat: I give the AI the budget, we compare it with the market, check how competitive the prices are, think about the best price for that client and job, and define scope and limits. Then my own experience and judgment decide, and the AI builds the document quickly. That chat workflow is **not code in this repository**; the method is described in [`docs/ai-workflow.md`](docs/ai-workflow.md), with a generic prompt template and no real client or market data.
+
+## Features
+
+- **Three document modes:** quote, payment request (with bank details) and receipt (with QR).
+- **Partial payments:** enter the amount paid and the document shows *Partial payment*, the amount paid so far and the **balance due**.
+- **Spanish / English** toggle (auto-detected from the browser). Amounts are formatted per language (`$ 1.234,00` vs `ARS 1,234.00`).
+- **Responsive:** the editor stacks under the document on phones and tablets.
+- Service catalog by groups: *options* (the client picks one) or *line items* (they add up to the total).
+- Live editing of line items, details and prices next to the document.
+- Automatic issue and due dates (15-day validity by default).
+- Smart file name when saving the PDF: `Catalisis_Receipt_CAT-005_Client_20261207`.
+- Print styles designed for A4, with page breaks that avoid splitting a row.
 
 ## Stack
 
-React 19 · Vite · Tailwind CSS 4 · Vitest · ESLint · GitHub Actions
+React 19 · Vite · Tailwind CSS 4 · Vitest · ESLint · GitHub Actions · Dependabot
 
-## Cómo correrlo
+## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # opcional: completá tus datos de emisor
+cp .env.example .env.local   # optional: fill in your own issuer data
 npm run dev
 ```
 
-Otros comandos:
-
 ```bash
 npm run lint    # ESLint
-npm test        # pruebas unitarias con Vitest
-npm run build   # versión de producción en dist/
+npm test        # unit tests with Vitest
+npm run build   # production build in dist/
 ```
 
-## Estructura
+## Structure
 
 ```
 src/
 ├── components/
-│   ├── documento/     # piezas del documento: encabezado, banner, grupos, datos de pago, pie
-│   ├── Documento.jsx  # arma el documento (solo presentación, todo llega por props)
-│   ├── Editor.jsx     # panel lateral con el formulario
-│   ├── TopBar.jsx     # barra superior: modos y botón de PDF
-│   └── ui.jsx         # componentes y estilos compartidos
-├── config/marca.js    # datos del emisor (leídos de variables de entorno)
-├── data/              # catálogo de servicios, modos y valores iniciales
-├── lib/               # funciones puras: formato, totales, nombre de archivo
-└── App.jsx            # estado y composición
+│   ├── documento/     # document pieces: header, banner, groups, payment details, footer
+│   ├── Documento.jsx  # assembles the document (presentation only, everything arrives as props)
+│   ├── Editor.jsx     # side panel with the form
+│   ├── TopBar.jsx     # top bar: modes, language and PDF button
+│   └── ui.jsx         # shared components and styles
+├── config/marca.js    # issuer data (read from environment variables)
+├── data/              # service catalog, modes and initial values
+├── i18n/              # translations (es / en) and language helpers
+├── lib/               # pure functions: formatting, totals, payment status, file name
+└── App.jsx            # state and composition
 ```
 
-## Decisiones de diseño
+## Design decisions
 
-- **Lógica separada de la vista.** Los cálculos y formatos viven en `src/lib` como funciones puras, sin React, y por eso se testean fácil. Los componentes de documento solo reciben props.
-- **Datos fuera del código.** El catálogo de servicios y los modos son datos (`src/data`), así que agregar un servicio o un modo no toca los componentes.
-- **Datos sensibles por variables de entorno.** CBU, CUIT, teléfono y email del emisor se leen de `VITE_*` en `.env.local`, que no se versiona. Sin ese archivo la app muestra datos de ejemplo, que es lo que ves en la demo.
-- **PDF con el diálogo de impresión del navegador.** Evita una librería pesada de generación de PDF: el documento tiene estilos `@media print` y el navegador se encarga del resto.
-- **Sin estado global.** Es una app de una sola pantalla; `useState` en `App` alcanza y se pasa por props.
+- **Logic separated from the view.** Calculations and formats live in `src/lib` as pure functions without React, so they are easy to test. Document components only receive props.
+- **Data outside the code.** The catalog and the modes are data (`src/data`); adding a service or a mode does not touch the components.
+- **Bilingual by data.** Texts are `{ es, en }` objects resolved with `tx(value, lang)`. What the user types stays as typed and does not change with the language.
+- **Sensitive data in environment variables.** The issuer's bank details, tax ID, phone and email are read from `VITE_*` in `.env.local`, which is git-ignored. Without it the app shows sample data, which is what the demo shows.
+- **PDF through the browser print dialog.** It avoids a heavy PDF library: the document has `@media print` styles and the browser does the rest.
+- **No global state.** It is a single-screen app; `useState` in `App` is enough.
 
-## Pruebas y CI
+## Tests and CI
 
-Las pruebas cubren el formato de pesos y fechas, la suma de totales, el nombre del archivo, los valores iniciales y un render de la app completa. En cada push y pull request, GitHub Actions corre lint, pruebas y build.
+Tests cover currency and date formatting in both languages, totals, the partial-payment logic, the file name, the initial values, and full renders of the app in Spanish and English. On every push and pull request, GitHub Actions runs lint, tests and build. Dependabot keeps dependencies up to date, and `npm audit` is clean.
 
-## Próximos pasos
+## Roadmap
 
-- Guardar borradores en `localStorage` para no perder el trabajo al recargar.
-- Exportar e importar un documento como JSON.
-- Numeración automática de documentos (`CAT-006`, `CAT-007`…).
-- Soporte para otras monedas e IVA.
+- Save drafts in `localStorage` so work is not lost on reload.
+- Export and import a document as JSON.
+- Automatic document numbering (`CAT-006`, `CAT-007`…).
+- Other currencies and VAT.
 
-## Licencia
+## License
 
-El código se publica bajo licencia [MIT](LICENSE). El logo y la marca Catálisis (por ejemplo `public/logotipo-cropped.svg`) no están incluidos en esa licencia: no se pueden reutilizar fuera de este proyecto sin permiso.
+The code is released under the [MIT](LICENSE) license. The logo and the Catálisis brand (for example `public/logotipo-cropped.svg`) are not covered by that license: they cannot be reused outside this project without permission.

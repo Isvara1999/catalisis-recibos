@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fmt$, fmtDate, nombreDocumento, sumarPrecios } from "./format";
+import { calcularPago, fmt$, fmtDate, nombreDocumento, sumarPrecios } from "./format";
 
 describe("fmt$", () => {
   it("formatea con puntos de miles y coma decimal", () => {
@@ -12,6 +12,37 @@ describe("fmt$", () => {
     expect(fmt$(null)).toBe("—");
     expect(fmt$(undefined)).toBe("—");
     expect(fmt$("")).toBe("—");
+  });
+});
+
+describe("formatos en inglés", () => {
+  it("usa ARS con comas de miles y punto decimal", () => {
+    expect(fmt$(1234.5, "en")).toBe("ARS 1,234.50");
+    expect(fmt$(330000, "en")).toBe("ARS 330,000.00");
+  });
+
+  it("muestra la fecha con el mes abreviado", () => {
+    expect(fmtDate("2026-12-07", "en")).toBe("07 Dec 2026");
+  });
+});
+
+describe("calcularPago", () => {
+  it("un recibo sin monto se considera pagado por completo", () => {
+    expect(calcularPago(1000, "", "recibo")).toEqual({ estado: "pagado", pagado: 1000, saldo: 0 });
+  });
+
+  it("un cobro sin monto queda pendiente", () => {
+    expect(calcularPago(1000, "", "cobro")).toEqual({ estado: "pendiente", pagado: 0, saldo: 1000 });
+  });
+
+  it("un monto menor al total es pago parcial con saldo", () => {
+    expect(calcularPago(1000, "400", "recibo")).toEqual({ estado: "parcial", pagado: 400, saldo: 600 });
+    expect(calcularPago(1000, 250, "cobro")).toEqual({ estado: "parcial", pagado: 250, saldo: 750 });
+  });
+
+  it("un monto igual o mayor al total es pago completo", () => {
+    expect(calcularPago(1000, "1000", "cobro").estado).toBe("pagado");
+    expect(calcularPago(1000, "1500", "recibo")).toEqual({ estado: "pagado", pagado: 1000, saldo: 0 });
   });
 });
 

@@ -1,6 +1,6 @@
 {
   "name": "catalisis-recibos",
-  "description": "Generador de presupuestos, solicitudes de pago y recibos en PDF para servicios freelance.",
+  "description": "Bilingual (EN/ES) quote, payment request and receipt generator with partial payments, exported as PDF.",
   "private": true,
   "version": "1.0.0",
   "author": "Isvara Rojas Romero",
